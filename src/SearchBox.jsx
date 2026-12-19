@@ -1,22 +1,21 @@
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
-import SendIcon from '@mui/icons-material/Send';
 import './SearchBox.css';
 import { useState } from 'react';
-import { UpdateRounded } from '@mui/icons-material';
+
 
 export default function SearchBox({updateInfo}){
     let [city, setCity] = useState("");
     let [error,setError] = useState(false);
 
-    const API_URL= "https://api.openweathermap.org/data/2.5/weather";
-    const API_KEY = "e68eb6e7d4c4b10f9eb1655838ac5c55"
+    const API_URL= import.meta.env.VITE_API_URL;
+    const API_KEY = import.meta.env.VITE_API_KEY;
 
     let getWeatherInfo = async ()=>{
         try{
              let response = await fetch(`${API_URL}?q=${city}&appid=${API_KEY}&units=metric`);
-        let jsonResponse = await response.json();
-        console.log(jsonResponse);
+            let jsonResponse = await response.json();
+            console.log(jsonResponse);
         let result = {
             city: city,
             temp: jsonResponse.main.temp,
